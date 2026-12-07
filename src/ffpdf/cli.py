@@ -106,7 +106,7 @@ def parse_arguments() -> Namespace:
     # subcommand `merge`
     parser_merge: ArgumentParser = subparsers.add_parser(
         SUB_MERGE,
-        description="Concats all files in a pdf",
+        description="Concats all files in a unified PDF, creating a natural document ouline, also preserving all the internal links",
         usage="ffpdf merge 1.pdf 1.png 1.jpg ... n.pdf",
     )
     parser_merge.add_argument(
@@ -124,9 +124,13 @@ def parse_arguments() -> Namespace:
         metavar="FILE",
     )
     parser_merge.add_argument(
-        "--toc",
+        "--no-toc",
+        "--no-outline",
         action="store_true",
-        help="Populate PDF document outline with the files used",
+        help=(
+            "Do not populate document outline with the files used, "
+            + "as well as their respective outlines"
+        ),
     )
 
     # TODO
@@ -392,7 +396,7 @@ def main() -> None:
 
     # Execute appropriate function based on the command
     if args.subcommand == SUB_MERGE:
-        comm_merge(args.files, args.output, args.preview, args.toc)
+        comm_merge(args.files, args.output, args.preview, not args.no_toc)
     elif args.subcommand == SUB_SLICE:
         comm_slice(args.in_pdf, args.slice, args.out_pdf)
     elif args.subcommand == SUB_COUNT:

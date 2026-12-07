@@ -59,7 +59,7 @@ Commands:              Times Used:
 
 |Subcommand|Description|
 |-|-|
-|`merge`|Merge the input files (PDFs or images) in an output PDF|
+|`merge`|Merge the input files (PDFs or images) into an output PDF. A natural outline is generated (use `--no-outline` to delete it), nesting the relative paths and filenames, also keeping the original individual outlines if present, in a clear readable structure. Internal links and named destinations (e.g., from $\LaTeX{}$ `hyperref`) are automatically preserved without collisions across merged documents|
 |`slice`|Extract pages from a PDF|
 |`count`|Count the pages of every PDF in input|
 |`convert`|Convert input files in the specified format (image or pdf)|
@@ -73,7 +73,9 @@ Commands:              Times Used:
 
 ## Examples
 ### Merge
-Merge the input files (PDFs or images) in an output PDF
+- Merge the input files (PDFs or images) into an output PDF
+- A natural outline is generated (use `--no-toc` to delete it), nesting the relative paths and filenames, also keeping the original individual outlines if present, in a clear readable structure
+- Internal links and named destinations (e.g., from $\LaTeX{}$ `hyperref`) are automatically preserved without collisions across merged documents
 ```sh
 ffpdf merge a.pdf b.pdf -o ab.pdf
 ```
@@ -81,6 +83,30 @@ Preview merged PDF in your default application without saving to disk
 ```sh
 ffpdf -p merge a.pdf b.pdf
 ```
+Example of the generated outline, merging all JPG files inside a directory called `images`:
+```sh
+ffpdf merge images/**/*.jpg
+
+# example output outline
+images/cats
+    cat1.jpg
+    cat2.jpg
+images/dogs
+    pluto/dog.jpg
+    rex
+      r1.jpg
+      r2.jpg
+images/other
+    img1.jpg
+    img2.jpg
+```
+Same example without outline:
+```sh
+ffpdf merge images/**/*.jpg --no-outline
+
+# no document outline generated
+```
+
 ### Slice
 Extract pages from a PDF
 ```sh
